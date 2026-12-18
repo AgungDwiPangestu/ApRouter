@@ -1,4 +1,6 @@
 export default {
+  hidden: true,
+  // [ApRouter] media-only provider, di-hide dari UI (bukan utk coding)
   id: "veoaifree-web",
   priority: 160,
   alias: "veo-free",

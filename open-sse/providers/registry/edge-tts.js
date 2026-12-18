@@ -1,4 +1,6 @@
 export default {
+  hidden: true,
+  // [ApRouter] media-only provider, di-hide dari UI (bukan utk coding)
   id: "edge-tts",
   alias: "edge-tts",
   display: {

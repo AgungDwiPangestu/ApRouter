@@ -1,4 +1,6 @@
 export default {
+  hidden: true,
+  // [ApRouter] media-only provider, di-hide dari UI (bukan utk coding)
   id: "muse-web",
   priority: 220,
   // Distinct alias: "muse" belongs to the Muse API provider; this cookie/web

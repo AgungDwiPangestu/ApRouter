@@ -10,6 +10,8 @@
 // connection a credentials record, which is where providerSpecificData.baseUrl
 // lives. Local servers ignore the key; any non-empty value works.
 export default {
+  hidden: true,
+  // [ApRouter] media-only provider, di-hide dari UI (bukan utk coding)
   id: "selfhosted-tts",
   priority: 50,
   hasFree: true,

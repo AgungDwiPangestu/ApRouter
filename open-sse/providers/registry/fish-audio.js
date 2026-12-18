@@ -1,6 +1,8 @@
 // Fish Audio TTS — the model id travels in an HTTP `model` header rather than the
 // JSON body, and the voice is a reference_id (a cloned or preset voice model).
 export default {
+  hidden: true,
+  // [ApRouter] media-only provider, di-hide dari UI (bukan utk coding)
   id: "fish-audio",
   alias: "fish",
   display: {

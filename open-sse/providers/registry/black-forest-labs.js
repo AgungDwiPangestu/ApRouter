@@ -1,4 +1,6 @@
 export default {
+  hidden: true,
+  // [ApRouter] media-only provider, di-hide dari UI (bukan utk coding)
   id: "black-forest-labs",
   priority: 50,
   alias: "black-forest-labs",

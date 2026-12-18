@@ -16,6 +16,8 @@
 // credentials record — which is where providerSpecificData.baseUrl lives. Local
 // servers ignore the key itself; any non-empty value works.
 export default {
+  hidden: true,
+  // [ApRouter] media-only provider, di-hide dari UI (bukan utk coding)
   id: "selfhosted-stt",
   priority: 50,
   hasFree: true,
