@@ -14,7 +14,7 @@ import Button from "./Button";
 import { ConfirmModal } from "./Modal";
 
 // const VISIBLE_MEDIA_KINDS = ["embedding", "image", "imageToText", "tts", "stt", "webSearch", "webFetch", "video", "music"];
-const VISIBLE_MEDIA_KINDS = ["embedding", "image", "video", "tts", "stt", "systemone"];
+const VISIBLE_MEDIA_KINDS = ["embedding"]; // [ApRouter] trim: image/video/tts/stt/systemone providers di-hide
 // Combined entry: webSearch + webFetch share one page at /dashboard/media-providers/web
 const COMBINED_WEB_ITEM = { id: "web", label: "Web Fetch & Search", icon: "travel_explore", href: "/dashboard/media-providers/web" };
 
@@ -301,43 +301,6 @@ export default function Sidebar({ onClose }) {
                 </Link>
               ) : null;
             })}
-
-            {/* Remote */}
-            <a
-              href="https://9remote.cc"
-              target="_blank"
-              rel="noreferrer"
-              onClick={onClose}
-              className={cn(
-                "lg-nav-item flex items-center gap-3 px-3.5 py-1.5 rounded-full transition-all group w-full",
-                "text-text-muted hover:text-text-main"
-              )}
-            >
-              <span className="material-symbols-outlined text-[12px] group-hover:text-primary transition-colors">
-                computer
-              </span>
-              <span className="text-[13px] font-medium">9Remote</span>
-              <span className="ml-auto text-[10px] font-semibold px-1.5 py-0.5 rounded-[3px] bg-orange-500/15 text-orange-700 dark:text-orange-300">
-                HOT
-              </span>
-            </a>
-
-            {/* 9English */}
-            <a
-              href="https://9english.net/"
-              target="_blank"
-              rel="noreferrer"
-              onClick={onClose}
-              className={cn(
-                "lg-nav-item flex items-center gap-3 px-3.5 py-1.5 rounded-full transition-all group w-full",
-                "text-text-muted hover:text-text-main"
-              )}
-            >
-              <span className="material-symbols-outlined text-[12px] group-hover:text-primary transition-colors">
-                translate
-              </span>
-              <span className="text-[13px] font-medium">9English</span>
-            </a>
 
             {/* Settings */}
             <Link
