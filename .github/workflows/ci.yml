@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # package-lock.json is intentionally gitignored in this repo, so npm ci
+      # cannot be used here.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Lint (non-blocking)
+        # The repo has a pre-existing lint baseline (react-hooks rules, etc.).
+        # Keep it visible in CI without blocking builds until the baseline is
+        # cleaned up.
+        continue-on-error: true
+        run: npx eslint .
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          NODE_ENV: production

@@ -1,0 +1,43 @@
+# Production compose for a VPS deployment.
+#
+# - The image is built and pushed to GHCR by .github/workflows/deploy.yml on
+#   every push to master (tagged with the commit SHA and "latest").
+# - The router only binds to 127.0.0.1 on the host. Caddy on the host terminates
+#   TLS and exposes only the public LLM API (/v1, /v1beta).
+# - Put this file and a .env (see .env.production.example) in /opt/aprouter on
+#   the VPS, then run:
+#       IMAGE_TAG=latest docker compose -f docker-compose.prod.yml up -d
+#
+# Override the image tag for a rollback with e.g. IMAGE_TAG=<previous-sha>.
+
+services:
+  aprouter:
+    image: ghcr.io/agungdwipangestu/aprouter:${IMAGE_TAG:-latest}
+    container_name: aprouter
+    restart: always
+    ports:
+      - "127.0.0.1:20128:20128"
+    volumes:
+      - aprouter-data:/app/data
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /app/data
+      PORT: "20128"
+      HOSTNAME: "0.0.0.0"
+      NODE_ENV: production
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:20128/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  aprouter-data:
+    name: aprouter-data

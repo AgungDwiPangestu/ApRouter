@@ -1,0 +1,34 @@
+# Caddy reverse proxy for ApRouter on the VPS.
+#
+# Install on the host and point /etc/caddy/Caddyfile to this file (or copy it
+# there). Replace router.example.com with your real domain and set the ACME
+# email if you want certificate expiry notifications.
+#
+# Only the public LLM API (/v1, /v1beta) is exposed. The dashboard and /api/*
+# stay private: access them through an SSH tunnel:
+#     ssh -L 20128:127.0.0.1:20128 user@vps
+#     open http://localhost:20128
+#
+# X-Forwarded-For is overwritten with the real client address so the app's
+# rate limiting / local-only checks cannot be spoofed by incoming headers.
+
+{
+	email admin@example.com
+}
+
+router.example.com {
+	encode zstd gzip
+
+	@api path /v1 /v1/* /v1beta /v1beta/*
+	handle @api {
+		reverse_proxy 127.0.0.1:20128 {
+			header_up X-Forwarded-For {remote_host}
+			header_up X-Real-IP {remote_host}
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+
+	handle {
+		respond "Not found" 404
+	}
+}
