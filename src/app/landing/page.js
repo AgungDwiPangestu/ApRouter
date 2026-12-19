@@ -53,7 +53,7 @@ export default function LandingPage() {
           <div className="max-w-4xl mx-auto text-center relative z-10">
             <h2 className="text-4xl md:text-5xl font-semibold mb-6">Ready to Simplify Your AI Infrastructure?</h2>
             <p className="text-xl text-white/60 mb-10 max-w-2xl mx-auto">
-              Join developers who are streamlining their AI integrations with 9Router. Open source and free to start.
+              Streamline your AI integrations with ApRouter — one unified gateway for all your models.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button 
@@ -61,12 +61,6 @@ export default function LandingPage() {
                 className="w-full sm:w-auto h-14 px-10 rounded-lg bg-[#e56a4a] hover:bg-[#c24a2f] text-white text-lg font-bold transition-all shadow-[var(--shadow-soft)]"
               >
                 Start Free
-              </button>
-              <button 
-                onClick={() => window.open("https://github.com/decolua/9router#readme", "_blank")}
-                className="w-full sm:w-auto h-14 px-10 rounded-lg border border-[#3a3a3a] hover:bg-[#262626] text-white text-lg font-bold transition-all"
-              >
-                Read Documentation
               </button>
             </div>
           </div>

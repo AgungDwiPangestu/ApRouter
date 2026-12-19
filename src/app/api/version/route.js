@@ -1,7 +1,8 @@
 import https from "https";
 import pkg from "../../../../package.json" with { type: "json" };
 
-const NPM_PACKAGE_NAME = "9router";
+const NPM_PACKAGE_NAME = "aprouter";
+const ENABLE_UPSTREAM_VERSION_CHECK = process.env.ENABLE_UPSTREAM_VERSION_CHECK === "true";
 const VERSION_CACHE_TTL_MS = 3600000; // cache npm latest lookup for 1h
 
 // Survive hot reload; one cache per process
@@ -53,7 +54,7 @@ async function getLatestVersionCached() {
 }
 
 export async function GET() {
-  const latestVersion = await getLatestVersionCached();
+  const latestVersion = ENABLE_UPSTREAM_VERSION_CHECK ? await getLatestVersionCached() : null;
   const currentVersion = pkg.version;
   const hasUpdate = latestVersion ? compareVersions(latestVersion, currentVersion) > 0 : false;
 

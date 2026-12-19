@@ -1,4 +1,4 @@
-// Pi model entries for the `9router` provider in ~/.pi/agent/models.json.
+// Pi model entries for the `aprouter` provider in ~/.pi/agent/models.json.
 //
 // The CLI tools card and the settings route must agree on which fields a model
 // entry carries and how they are validated, so both read this module instead of
@@ -7,7 +7,7 @@
 // `thinkingLevelMap` maps a Pi thinking level to the provider value to send —
 // `null` marks that level unsupported.
 
-export const PI_PROVIDER_KEY = "9router";
+export const PI_PROVIDER_KEY = "aprouter";
 
 export const PI_CONTEXT_WINDOWS = [200000, 400000, 600000, 1000000];
 export const PI_MAX_TOKENS = [16000, 32000, 64000, 128000];

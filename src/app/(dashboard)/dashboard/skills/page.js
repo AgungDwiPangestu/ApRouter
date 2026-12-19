@@ -58,15 +58,21 @@ function SkillRow({ skill }) {
           )}
         </div>
         <p className="text-xs text-text-muted mt-0.5">{skill.description}</p>
-        <a
-          href={getSkillBlobUrl(skill.id)}
-          target="_blank"
-          rel="noreferrer"
-          className="text-[11px] text-text-muted hover:text-primary mt-1 inline-flex items-center gap-1 break-all"
-        >
-          {url}
-          <span className="material-symbols-outlined text-[12px]">open_in_new</span>
-        </a>
+        {getSkillBlobUrl(skill.id) ? (
+          <a
+            href={getSkillBlobUrl(skill.id)}
+            target="_blank"
+            rel="noreferrer"
+            className="text-[11px] text-text-muted hover:text-primary mt-1 inline-flex items-center gap-1 break-all"
+          >
+            {url}
+            <span className="material-symbols-outlined text-[12px]">open_in_new</span>
+          </a>
+        ) : (
+          <span className="text-[11px] text-text-muted mt-1 inline-block font-mono break-all">
+            {url}
+          </span>
+        )}
       </div>
 
       <CopyButton value={url} />
@@ -90,25 +96,27 @@ export default function SkillsPage() {
         ))}
       </div>
 
-      <Card padding="md">
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div>
-            <h2 className="text-sm font-semibold text-text-main">More on GitHub</h2>
-            <p className="text-xs text-text-muted mt-0.5">
-              Browse source, README, and examples.
-            </p>
+      {SKILLS_REPO_URL && (
+        <Card padding="md">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div>
+              <h2 className="text-sm font-semibold text-text-main">More on GitHub</h2>
+              <p className="text-xs text-text-muted mt-0.5">
+                Browse source, README, and examples.
+              </p>
+            </div>
+            <a
+              href={`${SKILLS_REPO_URL}/tree/master/skills`}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm text-primary hover:underline inline-flex items-center gap-1"
+            >
+              <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+              View on GitHub
+            </a>
           </div>
-          <a
-            href={`${SKILLS_REPO_URL}/tree/master/skills`}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm text-primary hover:underline inline-flex items-center gap-1"
-          >
-            <span className="material-symbols-outlined text-[16px]">open_in_new</span>
-            View on GitHub
-          </a>
-        </div>
-      </Card>
+        </Card>
+      )}
     </div>
   );
 }

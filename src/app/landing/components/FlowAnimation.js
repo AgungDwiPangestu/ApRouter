@@ -48,13 +48,13 @@ export default function FlowAnimation() {
 
   return (
     <div className="mt-16 w-full max-w-4xl relative h-[360px] hidden md:flex items-center justify-center animate-[float_6s_ease-in-out_infinite]">
-      {/* 9Router Hub - Center */}
+      {/* ApRouter Hub - Center */}
       <div className="relative z-20 w-32 h-32 rounded-full bg-[#262626] border-2 border-[#e56a4a] shadow-[var(--shadow-soft)] flex flex-col items-center justify-center gap-1 group cursor-pointer hover:scale-105 transition-transform duration-500">
         <span className="material-symbols-outlined text-4xl text-[#e56a4a]">
           hub
         </span>
         <span className="text-xs font-bold text-white tracking-widest uppercase">
-          9Router
+          ApRouter
         </span>
         <div className="absolute inset-0 rounded-full border border-[#e56a4a]/30 animate-ping opacity-20"></div>
       </div>
@@ -79,7 +79,7 @@ export default function FlowAnimation() {
         ))}
       </div>
 
-      {/* SVG Lines from CLI to 9Router */}
+      {/* SVG Lines from CLI to ApRouter */}
       <svg
         className="absolute inset-0 w-full h-full z-10 pointer-events-none stroke-yellow-700"
         xmlns="http://www.w3.org/2000/svg"
@@ -114,7 +114,7 @@ export default function FlowAnimation() {
         ></path>
       </svg>
 
-      {/* SVG Lines from 9Router to Providers */}
+      {/* SVG Lines from ApRouter to Providers */}
       <svg
         className="absolute inset-0 w-full h-full z-10 pointer-events-none"
         xmlns="http://www.w3.org/2000/svg"

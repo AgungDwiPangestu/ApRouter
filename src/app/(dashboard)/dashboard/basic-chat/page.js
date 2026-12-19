@@ -1,5 +1,5 @@
-import BasicChatPageClient from "./BasicChatPageClient";
+import PlaygroundPageClient from "../playground/PlaygroundPageClient";
 
 export default function BasicChatPage() {
-  return <BasicChatPageClient />;
+  return <PlaygroundPageClient />;
 }

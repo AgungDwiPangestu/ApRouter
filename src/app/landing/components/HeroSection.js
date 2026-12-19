@@ -26,18 +26,12 @@ export default function HeroSection() {
 
         {/* CTA Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 w-full">
-          <button className="h-12 px-8 rounded-lg bg-[#e56a4a] hover:bg-[#c24a2f] text-white text-base font-bold transition-all shadow-[var(--shadow-soft)] flex items-center gap-2">
+          <a
+            href="/dashboard"
+            className="h-12 px-8 rounded-lg bg-[#e56a4a] hover:bg-[#c24a2f] text-white text-base font-bold transition-all shadow-[var(--shadow-soft)] flex items-center gap-2"
+          >
             <span className="material-symbols-outlined">rocket_launch</span>
             Get Started
-          </button>
-          <a 
-            href="https://github.com/decolua/9router" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="h-12 px-8 rounded-lg border border-[#3a3a3a] bg-[#262626] hover:bg-[#3a3a3a] text-white text-base font-bold transition-all flex items-center gap-2"
-          >
-            <span className="material-symbols-outlined">code</span>
-            View on GitHub
           </a>
         </div>
       </div>

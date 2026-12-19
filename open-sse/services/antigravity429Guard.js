@@ -27,7 +27,7 @@ export const REFUSAL_BLOCK_MAX_MS = 30 * 60 * 1000;
 const REFUSAL_STRIKE_WINDOW_MS = 60 * 60 * 1000;
 const REFUSAL_MEMORY_MAX_ENTRIES = 500;
 
-export const ANTIGRAVITY_REFUSAL_REPLAY_MARKER = "9router is not resending it to Antigravity";
+export const ANTIGRAVITY_REFUSAL_REPLAY_MARKER = "ApRouter is not resending it to Antigravity";
 
 /** `ANTIGRAVITY_MAX_429_ATTEMPTS`: upstream 429s tolerated per request (1..12, default 2). */
 export function getAntigravity429AttemptBudget(env = process.env) {

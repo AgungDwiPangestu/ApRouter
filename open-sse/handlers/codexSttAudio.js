@@ -35,7 +35,7 @@ export async function decodePcmAudio(file, signal, sampleRate) {
   if (file.size > MAX_AUDIO_BYTES) throw failure(413, "Audio exceeds size limit");
   signal?.throwIfAborted();
   const maxPcmBytes = MAX_AUDIO_SECONDS * sampleRate * 2;
-  const directory = await mkdtemp(join(tmpdir(), "9router-stt-"));
+  const directory = await mkdtemp(join(tmpdir(), "aprouter-stt-"));
   try {
     const input = join(directory, "input");
     await writeFile(input, Buffer.from(await file.arrayBuffer()), { mode: 0o600 });

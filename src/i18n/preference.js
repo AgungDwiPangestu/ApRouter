@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isSupportedLocale, normalizeLocale } from "./config.js";
 
-const LOCALE_STORAGE_KEY = "9router.locale";
+const LOCALE_STORAGE_KEY = "aprouter.locale";
 
 export function getPreferredLocale() {
   if (typeof window === "undefined") return DEFAULT_LOCALE;

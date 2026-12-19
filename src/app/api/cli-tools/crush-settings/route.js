@@ -35,7 +35,7 @@ const checkCrushInstalled = async () => {
 
 const has9RouterConfig = (settings) => {
   if (!settings || !settings.providers) return false;
-  const p = settings.providers["9router"];
+  const p = settings.providers["aprouter"];
   if (p && p.base_url) return true;
   for (const prov of Object.values(settings.providers)) {
     if (prov.base_url && prov.base_url.includes("20128")) return true;
@@ -106,7 +106,7 @@ export async function POST(request) {
     const normalizedBaseUrl = baseUrl.endsWith("/v1") ? baseUrl : `${baseUrl}/v1`;
     const modelId = model || "provider/model-id";
 
-    existing.providers["9router"] = {
+    existing.providers["aprouter"] = {
       type: "openai-compat",
       base_url: normalizedBaseUrl,
       api_key: await resolveCliApiKey(apiKey),
@@ -142,13 +142,13 @@ export async function DELETE() {
       return NextResponse.json({ success: true, message: "No config file to reset" });
     }
 
-    if (existing.providers && existing.providers["9router"]) {
-      delete existing.providers["9router"];
+    if (existing.providers && existing.providers["aprouter"]) {
+      delete existing.providers["aprouter"];
       if (Object.keys(existing.providers).length === 0) delete existing.providers;
       await fs.writeFile(configPath, JSON.stringify(existing, null, 2), "utf-8");
     }
 
-    return NextResponse.json({ success: true, message: "9Router removed from Crush" });
+    return NextResponse.json({ success: true, message: "ApRouter removed from Crush" });
   } catch (err) {
     return NextResponse.json({ error: { message: err.message } }, { status: 500 });
   }

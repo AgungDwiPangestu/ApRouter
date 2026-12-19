@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import ChangelogModal from "./ChangelogModal";
 import { ConfirmModal } from "./Modal";
+import { GITHUB_CONFIG } from "@/shared/constants/config";
 
 function MenuItem({ icon, label, onClick, trailing, danger }) {
   return (
@@ -127,12 +128,16 @@ export default function HeaderMenu({ onLogout }) {
             aria-label="App menu"
             onKeyDown={handleMenuKeyDown}
           >
-            <MenuItem
-              icon="history"
-              label="Change Log"
-              onClick={() => { close(); setChangelogOpen(true); }}
-            />
-            <div role="separator" className="my-1 h-px bg-border-subtle" />
+            {GITHUB_CONFIG.changelogUrl && (
+              <>
+                <MenuItem
+                  icon="history"
+                  label="Change Log"
+                  onClick={() => { close(); setChangelogOpen(true); }}
+                />
+                <div role="separator" className="my-1 h-px bg-border-subtle" />
+              </>
+            )}
             <MenuItem
               icon="power_settings_new"
               label="Shutdown"
