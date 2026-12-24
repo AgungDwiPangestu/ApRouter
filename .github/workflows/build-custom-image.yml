@@ -22,9 +22,6 @@ concurrency:
   group: custom-image-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/aprouter
-
 permissions:
   contents: read
   packages: write
@@ -45,6 +42,9 @@ jobs:
           set -euo pipefail
           short_sha="$(git rev-parse --short=7 HEAD)"
           branch_slug="$(echo "${GITHUB_REF_NAME}" | tr '/' '-')"
+          # nama repo GHCR wajib lowercase (github.repository_owner bisa ada huruf besar)
+          image="ghcr.io/$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')/aprouter"
+          echo "image=${image}" >> "$GITHUB_OUTPUT"
           echo "short_sha=${short_sha}" >> "$GITHUB_OUTPUT"
           echo "branch_slug=${branch_slug}" >> "$GITHUB_OUTPUT"
           echo "app_version=${short_sha}" >> "$GITHUB_OUTPUT"
@@ -70,9 +70,9 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.branch_slug }}
-            ${{ env.IMAGE_NAME }}:sha-${{ steps.meta.outputs.short_sha }}
-            ${{ env.IMAGE_NAME }}:latest
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.branch_slug }}
+            ${{ steps.meta.outputs.image }}:sha-${{ steps.meta.outputs.short_sha }}
+            ${{ steps.meta.outputs.image }}:latest
           build-args: |
             APP_VERSION=${{ steps.meta.outputs.app_version }}
           cache-from: type=gha,scope=aprouter-custom
@@ -84,8 +84,8 @@ jobs:
         run: |
           {
             echo "### Image ApRouter"
-            echo "- \`${IMAGE_NAME}:latest\`"
-            echo "- \`${IMAGE_NAME}:sha-${{ steps.meta.outputs.short_sha }}\`"
-            echo "- \`${IMAGE_NAME}:${{ steps.meta.outputs.branch_slug }}\`"
+            echo "- \`${{ steps.meta.outputs.image }}:latest\`"
+            echo "- \`${{ steps.meta.outputs.image }}:sha-${{ steps.meta.outputs.short_sha }}\`"
+            echo "- \`${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.branch_slug }}\`"
             echo "- commit \`${GITHUB_SHA::7}\` branch \`${GITHUB_REF_NAME}\`"
           } >> "$GITHUB_STEP_SUMMARY"
