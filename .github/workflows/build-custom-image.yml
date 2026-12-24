@@ -1,0 +1,91 @@
+name: Build custom ApRouter image (GHCR)
+
+# Build image dari fork ini (kode custom: hidden providers, sidebar, usage flag,
+# landing minimalis) lalu push ke ghcr.io/<owner>/aprouter.
+# Dipakai VPS: image: ghcr.io/agungdwipangestu/aprouter:latest di docker-compose.vps.yml
+#
+# Tag hasil:
+#   ghcr.io/<owner>/aprouter:latest          (hanya dari branch default deploy)
+#   ghcr.io/<owner>/aprouter:sha-<7 char>    (tiap commit, untuk pin/rollback)
+#   ghcr.io/<owner>/aprouter:<branch-slug>   (mis. custom-clean-providers)
+#
+# Catatan: fork ini privat → package GHCR ikut privat. VPS login dulu sekali:
+#   echo <PAT read:packages> | docker login ghcr.io -u <user> --password-stdin
+
+on:
+  push:
+    branches:
+      - custom/clean-providers
+  workflow_dispatch:
+
+concurrency:
+  group: custom-image-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/aprouter
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    name: Build & push (amd64 + arm64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Hitung tag
+        id: meta
+        run: |
+          set -euo pipefail
+          short_sha="$(git rev-parse --short=7 HEAD)"
+          branch_slug="$(echo "${GITHUB_REF_NAME}" | tr '/' '-')"
+          echo "short_sha=${short_sha}" >> "$GITHUB_OUTPUT"
+          echo "branch_slug=${branch_slug}" >> "$GITHUB_OUTPUT"
+          echo "app_version=${short_sha}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up QEMU (emulasi arm64)
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login ke GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build & push multi-arch
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.branch_slug }}
+            ${{ env.IMAGE_NAME }}:sha-${{ steps.meta.outputs.short_sha }}
+            ${{ env.IMAGE_NAME }}:latest
+          build-args: |
+            APP_VERSION=${{ steps.meta.outputs.app_version }}
+          cache-from: type=gha,scope=aprouter-custom
+          cache-to: type=gha,mode=max,scope=aprouter-custom
+          provenance: false
+          sbom: false
+
+      - name: Ringkasan
+        run: |
+          {
+            echo "### Image ApRouter"
+            echo "- \`${IMAGE_NAME}:latest\`"
+            echo "- \`${IMAGE_NAME}:sha-${{ steps.meta.outputs.short_sha }}\`"
+            echo "- \`${IMAGE_NAME}:${{ steps.meta.outputs.branch_slug }}\`"
+            echo "- commit \`${GITHUB_SHA::7}\` branch \`${GITHUB_REF_NAME}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

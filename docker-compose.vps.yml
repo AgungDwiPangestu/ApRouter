@@ -1,0 +1,60 @@
+# /opt/stacks/aprouter/docker-compose.yml
+#
+# Stack ApRouter (9router fork) — container terpisah, disambung ke Hermes lewat
+# network docker eksternal `agent-net` (dibuat sekali: docker network create agent-net).
+# Dari container Hermes, router ini diakses di: http://9router:20128/v1
+# Dari host (debug): http://127.0.0.1:20128
+#
+# Pemakaian di VPS:
+#   cp .env.example .env   # lalu isi (JWT_SECRET, INITIAL_PASSWORD, API_KEY_SECRET, MACHINE_ID_SALT, REQUIRE_API_KEY)
+#   docker compose -f docker-compose.vps.yml up -d
+#
+# Image: default pakai ghcr.io hasil GitHub Action (build-custom-image.yml di repo ini).
+# Alternatif tanpa registry: ganti `image:` jadi `build: .` (butuh source repo di folder ini).
+
+services:
+  9router:
+    image: ghcr.io/agungdwipangestu/aprouter:latest
+    # build: .
+    container_name: aprouter
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "20128"
+      HOSTNAME: "0.0.0.0"
+      NODE_ENV: production
+      DATA_DIR: /app/data
+      HEADROOM_URL: http://headroom:8787
+      REQUIRE_API_KEY: "true"
+      TZ: Asia/Jakarta
+    volumes:
+      - ./data:/app/data          # SQLite DB + credential/usage store (DATA_DIR)
+      - ./usage:/root/.9router    # usage.json + log.txt (tidak ikut DATA_DIR)
+    ports:
+      - "127.0.0.1:20128:20128"   # dashboard + /v1 dari host; dari luar pakai SSH tunnel
+    networks:
+      - agent-net
+    depends_on:
+      headroom:
+        condition: service_started
+    healthcheck:
+      # pakai node fetch — image belum tentu punya curl/wget
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:20128/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  headroom:
+    image: ghcr.io/chopratejas/headroom:latest
+    container_name: headroom
+    restart: unless-stopped
+    networks:
+      - agent-net
+    # Port hanya dibutuhkan kalau mau akses headroom dari host; 9router pakai http://headroom:8787
+    # ports:
+    #   - "127.0.0.1:8787:8787"
+
+networks:
+  agent-net:
+    external: true
