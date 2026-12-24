@@ -40,6 +40,31 @@ Workflow:
 
 Asumsi: Ubuntu/Debian, akses SSH sebagai user dengan sudo.
 
+### 2.0 Cara cepat — script bootstrap
+
+Dari VPS, clone repo lalu jalankan script (butuh akses root/sudo):
+
+```bash
+git clone https://github.com/AgungDwiPangestu/ApRouter.git /tmp/ApRouter
+cd /tmp/ApRouter
+git checkout development   # gunakan master setelah perubahan di-merge
+sudo bash scripts/vps-bootstrap.sh router.domainkamu email@domainkamu
+```
+
+Script ini:
+
+- install Docker Engine + Compose plugin dan Caddy (repo resmi),
+- membuka firewall UFW hanya 22/80/443,
+- membuat `/opt/aprouter/.env` dari template dengan **secret acak**
+  (tidak menimpa `.env` yang sudah ada) dan `chmod 600`,
+- memasang `docker-compose.prod.yml` + `Caddyfile` ke VPS,
+- menulis `/etc/caddy/Caddyfile` untuk domainmu, validasi, lalu start Caddy,
+- menambahkan user SSH ke grup `docker`,
+- menampilkan `INITIAL_PASSWORD` yang di-generate (simpan!).
+
+Setelah itu lanjut ke [2.6 Akses GHCR](#26-akses-ghcr-dari-vps) dan [3. GitHub Secrets](#3-github-secrets-sekali-saja).
+Langkah manual di 2.1–2.5 tetap berlaku kalau mau setup sendiri.
+
 ### 2.1 Docker + Compose plugin
 
 Ikuti panduan resmi Docker untuk distro kamu, atau:
